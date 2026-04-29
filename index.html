@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>賴依莉 資深副總 - 卓越理財 領航未來</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* 顏色定義 */
+        :root {
+            --primary-navy: #0F172A;
+            --accent-gold: #D4AF37;
+            --soft-gold: #F5E6C4;
+            --growth-green: #064E3B;
+        }
+
+        .text-accent-gold { color: var(--accent-gold); }
+        .bg-primary-navy { background-color: var(--primary-navy); }
+        .bg-accent-gold { background-color: var(--accent-gold); }
+
+        /* 複合式淡化背景圖 */
+        .hero-pattern {
+            background: 
+                linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.85) 100%),
+                url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=2069');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: grid; }
+        
+        .tab-btn.active {
+            color: var(--accent-gold);
+            border-bottom: 3px solid var(--accent-gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .image-glow {
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-anim { animation: float 4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- 導覽列 -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-primary-navy rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-xl">L</span>
+                </div>
+                <div class="leading-none">
+                    <div class="text-xl font-bold text-slate-900">賴依莉</div>
+                    <div class="text-[10px] text-accent-gold font-bold tracking-widest uppercase">Senior Vice President</div>
+                </div>
+            </div>
+            <div class="hidden lg:flex space-x-10 font-medium text-slate-600">
+                <a href="#home" class="hover:text-amber-600 transition">首頁</a>
+                <a href="#experience" class="hover:text-amber-600 transition">專業經歷</a>
+                <a href="#promotion" class="hover:text-amber-600 transition">專屬方案</a>
+                <a href="#services" class="hover:text-amber-600 transition">服務項目</a>
+            </div>
+            <a href="#contact" class="bg-primary-navy text-white px-6 py-2.5 rounded-full text-sm font-bold hover:shadow-lg transition transform hover:scale-105">預約會談</a>
+        </div>
+    </nav>
+
+    <!-- 英雄區塊 -->
+    <section id="home" class="relative pt-40 pb-32 hero-pattern overflow-hidden">
+        <!-- 背景裝飾圖案 -->
+        <svg class="absolute top-0 right-0 opacity-10 w-1/3" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#D4AF37" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.4,90,-16.2,88.5,-0.9C87,14.4,81.4,28.8,72.6,41.4C63.8,54,51.8,64.8,38.1,72.4C24.4,80,9,84.4,-6,87.9C-21,91.3,-35.6,93.8,-48.5,88.9C-61.4,84,-72.6,71.7,-80.6,57.9C-88.6,44.1,-93.4,28.8,-93.7,13.6C-94,-1.6,-89.8,-16.7,-83,-30.7C-76.2,-44.7,-66.8,-57.6,-54.3,-65.7C-41.8,-73.8,-26.2,-77.1,-10.5,-71C5.2,-64.9,20.5,-69.4,34.7,-73.7L44.7,-76.4Z" transform="translate(100 100)" />
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-3/5 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-amber-50 border border-amber-200 px-4 py-1.5 rounded-full text-amber-700 font-bold text-sm mb-6 shadow-sm">
+                        <i class="fas fa-award"></i>
+                        <span>榮獲多屆百萬圓桌 (MDRT) 殊榮</span>
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-bold text-slate-900 leading-tight mb-6">
+                        為您的資產 <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-900 to-amber-600">量身打造永續價值</span>
+                    </h1>
+                    <p class="text-xl text-slate-600 mb-10 max-w-2xl leading-relaxed">
+                        我是 <span class="font-bold text-slate-900">賴依莉</span>。三十年的保險實務經驗，不只是數字的累積，更是對無數家庭的承諾與守護。
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contact" class="bg-primary-navy text-white px-10 py-4 rounded-xl font-bold text-lg shadow-xl hover:bg-slate-800 transition">開始專業規劃</a>
+                        <a href="#experience" class="bg-white border border-slate-200 text-slate-700 px-10 py-4 rounded-xl font-bold text-lg hover:bg-slate-50 transition">了解資深履歷</a>
+                    </div>
+
+                    <!-- 數字指標 -->
+                    <div class="grid grid-cols-3 gap-8 mt-16 pt-10 border-t border-slate-200/50">
+                        <div>
+                            <div class="text-3xl font-bold text-primary-navy">30+</div>
+                            <div class="text-sm text-slate-500 font-medium">產業資歷 (年)</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-primary-navy">1000+</div>
+                            <div class="text-sm text-slate-500 font-medium">服務家庭 (戶)</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-primary-navy">100+</div>
+                            <div class="text-sm text-slate-500 font-medium">專業團隊成員</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-2/5 relative">
+                    <div class="float-anim relative z-10">
+                        <div class="w-full aspect-[4/5] bg-slate-200 rounded-[3rem] overflow-hidden image-glow border-[12px] border-white relative shadow-2xl">
+                            <!-- 建議替換為正式形象照 -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                            <div class="w-full h-full flex flex-col items-center justify-center bg-slate-100 text-slate-400">
+                                <i class="fas fa-user-tie text-[120px]"></i>
+                                <span class="mt-4 font-medium">賴依莉 資深副總 形象照</span>
+                            </div>
+                            <!-- <img src="profile.jpg" class="w-full h-full object-cover"> -->
+                        </div>
+                    </div>
+                    <!-- 裝飾元素 -->
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-accent-gold rounded-full opacity-20 blur-2xl"></div>
+                    <div class="absolute -top-6 -right-6 w-40 h-40 bg-blue-400 rounded-full opacity-10 blur-3xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 經歷區塊 -->
+    <section id="experience" class="py-32 bg-white relative">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-accent-gold font-bold tracking-[0.3em] uppercase mb-4">Professional Milestone</h2>
+                <h3 class="text-4xl font-bold text-primary-navy">精實資歷 · 專業見證</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="group p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:bg-primary-navy hover:text-white transition-all duration-500 shadow-sm hover:shadow-2xl">
+                    <div class="w-14 h-14 bg-accent-gold/20 text-accent-gold rounded-2xl flex items-center justify-center mb-6 group-hover:bg-accent-gold group-hover:text-white transition">
+                        <i class="fas fa-building text-2xl"></i>
+                    </div>
+                    <span class="text-sm font-bold opacity-60 mb-2 block">2000 - 2018</span>
+                    <h4 class="text-2xl font-bold mb-4">國泰人壽 基隆區處長</h4>
+                    <p class="opacity-70 leading-relaxed">
+                        深耕大基隆地區近二十載，領導數百人業務部隊，並協助區域落實風險控管與教育訓練，多次獲得全國區處績效評比優選。
+                    </p>
+                </div>
+
+                <div class="group p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:bg-primary-navy hover:text-white transition-all duration-500 shadow-sm hover:shadow-2xl">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-900 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-white group-hover:text-primary-navy transition">
+                        <i class="fas fa-star text-2xl"></i>
+                    </div>
+                    <span class="text-sm font-bold opacity-60 mb-2 block">2018 - Present</span>
+                    <h4 class="text-2xl font-bold mb-4">資深副總經理</h4>
+                    <p class="opacity-70 leading-relaxed">
+                        現任管理核心職位，主導高資產客戶（HNW）之財富傳承策略與家族辦公室規劃，並擔任多項保險理財專題講師。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 專屬推行文案 (視覺豐富區塊) -->
+    <section id="promotion" class="py-24 bg-primary-navy relative overflow-hidden">
+        <!-- 背景淡化圖案 -->
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&q=80&w=2074" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="bg-white rounded-[4rem] overflow-hidden shadow-3xl flex flex-col xl:flex-row">
+                <div class="xl:w-1/2 p-12 md:p-20">
+                    <div class="flex items-center space-x-3 text-accent-gold mb-6">
+                        <div class="h-px w-8 bg-accent-gold"></div>
+                        <span class="font-bold tracking-widest text-sm uppercase">Limited Strategy</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-8 leading-tight">
+                        尊榮財富 <br> <span class="text-amber-600">全方位傳承方案</span>
+                    </h2>
+                    <div class="space-y-6 text-slate-600 text-lg mb-10">
+                        <p>面對全球稅務環境劇變，您的財富需要更精準的保護。賴副總結合法務、稅務與保險機制，為您預留稅源，實現資產的高效轉移。</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex items-center space-x-3 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <i class="fas fa-shield-halved text-growth-green text-xl"></i>
+                                <span class="font-bold text-sm">資產保全防火牆</span>
+                            </div>
+                            <div class="flex items-center space-x-3 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <i class="fas fa-landmark text-growth-green text-xl"></i>
+                                <span class="font-bold text-sm">稅務預留規劃</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="w-full sm:w-auto bg-primary-navy text-white px-12 py-5 rounded-2xl font-bold text-lg hover:shadow-2xl transition-all flex items-center justify-center space-x-3 group">
+                        <span>預約專屬簡報</span>
+                        <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                    </button>
+                </div>
+                <div class="xl:w-1/2 relative min-h-[400px]">
+                    <!-- 可更換為方案宣傳海報 -->
+                    <div class="absolute inset-0 bg-gradient-to-r from-white to-transparent xl:z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=2070" class="w-full h-full object-cover" alt="財富規劃">
+                    <div class="absolute bottom-10 right-10 z-20 bg-white/90 backdrop-blur px-8 py-6 rounded-2xl shadow-xl border border-white/50">
+                        <div class="text-3xl font-bold text-primary-navy">2024 秋季</div>
+                        <div class="text-accent-gold font-bold">限定傳承方案</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分頁服務區塊 -->
+    <section id="services" class="py-32 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-primary-navy mb-4">全生命週期保障計畫</h2>
+                <p class="text-slate-500">針對不同人生階段，提供最嚴謹的風險規避與財務支持</p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="flex justify-center flex-wrap gap-4 mb-16 border-b border-slate-200">
+                <button class="tab-btn active px-10 py-5 text-lg font-bold transition-all border-b-4 border-transparent" onclick="openTab(event, 'personal')">個人財富規劃</button>
+                <button class="tab-btn px-10 py-5 text-lg font-bold transition-all border-b-4 border-transparent" onclick="openTab(event, 'retirement')">樂齡退休方案</button>
+                <button class="tab-btn px-10 py-5 text-lg font-bold transition-all border-b-4 border-transparent" onclick="openTab(event, 'business')">企業經營風險</button>
+                <button class="tab-btn px-10 py-5 text-lg font-bold transition-all border-b-4 border-transparent" onclick="openTab(event, 'trust')">家族傳承/信託</button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div id="personal" class="tab-content active grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition group">
+                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-stethoscope text-xl"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-4">精準醫療保障</h5>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">解決二代健保缺口，包含實支實付、癌症新式療法與重大傷病規劃。</p>
+                    <a href="#" class="text-blue-600 font-bold text-sm">更多說明 <i class="fas fa-chevron-right ml-1"></i></a>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition group">
+                    <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-umbrella text-xl"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-4">壽險資產化</h5>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">利用壽險的槓桿與保全功能，將每一分錢轉化為穩定增值的家庭防護網。</p>
+                    <a href="#" class="text-amber-600 font-bold text-sm">更多說明 <i class="fas fa-chevron-right ml-1"></i></a>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl transition group">
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-piggy-bank text-xl"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-4">儲蓄增值計畫</h5>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">分期配置、分期領取，建立與銀行存款不同的抗通膨財務池。</p>
+                    <a href="#" class="text-emerald-600 font-bold text-sm">更多說明 <i class="fas fa-chevron-right ml-1"></i></a>
+                </div>
+            </div>
+
+            <div id="retirement" class="tab-content grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-slate-100">
+                    <h5 class="text-2xl font-bold mb-6 text-primary-navy">優雅下半場：終身現流計畫</h5>
+                    <p class="text-slate-600 leading-relaxed mb-8">透過利變型年金險與債券型投資平台，為您打造「活多久領多久」的專屬退休金流水線，讓退休後的收入比退休前更穩健。</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center space-x-3 text-slate-700">
+                            <i class="fas fa-check-circle text-growth-green"></i> <span>即期/遞延年金多樣選擇</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-slate-700">
+                            <i class="fas fa-check-circle text-growth-green"></i> <span>保本型退休策略諮詢</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=2070" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <div id="business" class="tab-content">
+                <div class="bg-primary-navy p-12 rounded-[3rem] text-white flex flex-col md:flex-row items-center gap-10">
+                    <div class="md:w-1/2">
+                        <h5 class="text-3xl font-bold mb-6">企業留才與接班風險</h5>
+                        <p class="opacity-70 leading-relaxed mb-8">針對關鍵人才（Key Man）提供專屬團保與增利分紅，並協助企業主規避勞基法下的職災與資遣補償風險，健全企業體質。</p>
+                        <button class="bg-white text-primary-navy px-8 py-3 rounded-xl font-bold">索取企業診斷書</button>
+                    </div>
+                    <div class="md:w-1/2 grid grid-cols-2 gap-4 text-center">
+                        <div class="bg-white/10 p-6 rounded-2xl">
+                            <i class="fas fa-users-gear text-3xl mb-4"></i>
+                            <div class="text-sm font-bold">團險配置</div>
+                        </div>
+                        <div class="bg-white/10 p-6 rounded-2xl">
+                            <i class="fas fa-briefcase text-3xl mb-4"></i>
+                            <div class="text-sm font-bold">職災補強</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="trust" class="tab-content text-center py-10">
+                <div class="max-w-2xl mx-auto">
+                    <i class="fas fa-scroll text-6xl text-accent-gold mb-8 opacity-40"></i>
+                    <h5 class="text-3xl font-bold mb-6">家族傳承與保險信託</h5>
+                    <p class="text-slate-600 leading-relaxed text-lg">透過保險信託機制，確保您的財富能按照遺願分階段撥款予後代，避免一次性領取造成的浪費或外部侵奪。賴副總提供專業的一站式對接服務。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯繫區塊 -->
+    <section id="contact" class="py-32 relative overflow-hidden bg-white">
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none">
+            <img src="https://images.unsplash.com/photo-1557425955-df376b5903c8?auto=format&fit=crop&q=80&w=2070" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row gap-20 relative z-10">
+            <div class="lg:w-2/5">
+                <h2 class="text-4xl font-bold text-primary-navy mb-8">預約您的財富關鍵對談</h2>
+                <p class="text-lg text-slate-600 mb-12">
+                    保險規劃不只是填寫合約，更是深度的溝通。我與我的團隊將在最私密的環境，為您提供最專業的建議。
+                </p>
+                
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-5">
+                        <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-phone-alt text-primary-navy"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold">諮詢熱線</p>
+                            <p class="text-slate-500">02-XXXX-XXXX (分機 101)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-5">
+                        <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fab fa-line text-green-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold">LINE 官方帳號</p>
+                            <p class="text-slate-500">@laivp_expert (即時訊息回覆)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-5">
+                        <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-location-dot text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold">服務區域</p>
+                            <p class="text-slate-500">基隆 / 雙北 / 全台視訊預約</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-3/5">
+                <form class="glass-card p-12 rounded-[3rem] shadow-2xl border-white relative">
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-slate-500 ml-1">您的尊姓大名</label>
+                            <input type="text" class="w-full px-6 py-4 bg-white/50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-amber-500 outline-none transition" placeholder="例如：王小明 先生">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-slate-500 ml-1">聯絡電話</label>
+                            <input type="tel" class="w-full px-6 py-4 bg-white/50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-amber-500 outline-none transition" placeholder="09XX-XXX-XXX">
+                        </div>
+                    </div>
+                    <div class="mb-8 space-y-2">
+                        <label class="text-sm font-bold text-slate-500 ml-1">諮詢主題</label>
+                        <select class="w-full px-6 py-4 bg-white/50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-amber-500 outline-none transition appearance-none">
+                            <option>高資產家族傳承方案</option>
+                            <option>個人/家庭全方位保單診斷</option>
+                            <option>退休收入流規劃</option>
+                            <option>企業員工留才與團險</option>
+                            <option>其他特定需求</option>
+                        </select>
+                    </div>
+                    <div class="mb-10 space-y-2">
+                        <label class="text-sm font-bold text-slate-500 ml-1">留言描述您的狀況</label>
+                        <textarea class="w-full px-6 py-4 bg-white/50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-amber-500 outline-none transition" rows="4" placeholder="請告訴我您目前最關心的問題..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-primary-navy text-white py-5 rounded-2xl font-bold text-lg hover:shadow-2xl hover:bg-slate-800 transition transform hover:-translate-y-1">
+                        提交諮詢需求
+                    </button>
+                    <p class="text-center text-xs text-slate-400 mt-6 font-medium">您的資料受個資法保護，僅供諮詢聯繫使用</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="py-16 bg-slate-900 text-slate-400">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex justify-center space-x-8 mb-10">
+                <a href="#" class="hover:text-white transition text-2xl"><i class="fab fa-facebook-square"></i></a>
+                <a href="#" class="hover:text-white transition text-2xl"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="hover:text-white transition text-2xl"><i class="fas fa-share-alt"></i></a>
+            </div>
+            <div class="text-lg font-bold text-white mb-4">賴依莉 資深副總</div>
+            <p class="text-sm mb-2">國泰人壽 專業團隊 · 三十年信譽保證</p>
+            <p class="text-xs opacity-50 max-w-2xl mx-auto">
+                本網站僅作為專業人員形象與初步方案介紹使用。各類保險產品之詳細內容、承保責任與除外不保範圍，請務必參閱正式保險單條款，並由業務人員詳細解說。
+            </p>
+            <div class="mt-10 pt-10 border-t border-slate-800 text-[10px] tracking-widest">
+                © 2024 DESIGNED FOR EXCELLENCE. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // 滑動載入效果
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
